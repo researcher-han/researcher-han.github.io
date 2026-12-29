@@ -1,0 +1,272 @@
+<html lang="en"><head>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/tabby.min.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-html-640605f58ae58ee79329c070719e555b.min.css" rel="stylesheet" append-hash="true" data-mode="light">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing | Seungwoo Han</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.pageTitle{font:400 61px/1.08 Georgia,"Noto Serif CJK KR",Batang,serif;letter-spacing:-.035em;margin-right:auto}@media(max-width:850px){.pageTitle{font-size:42px}}
+#bar,.controls,.line,.meta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+#bar{justify-content:center;background:#edeee9;gap:6px;padding:9px;font-size:12px}#bar span{margin:0 12px;color:#555}main button{padding:0}button:hover,a:hover,.accent,.chosen,.meta button:hover{color:#065549}#bar button{padding:8px 13px}#bar .chosen{background:#205548;color:white}
+nav b{font-weight:400;border-bottom:1px solid;padding:5px 0}header i{font-style:normal}
+.controls{padding:43px 0 32px;border-bottom:1px solid;align-items:baseline}h1{font-size:61px;margin-right:auto}
+input{display:inline-block;background:transparent;border:0;border-bottom:1px solid #a4a8a4;font:15px Arial;padding:10px 0;width:238px;max-width:100%;color:inherit}
+.controls button{font-size:15px}#topics{background:#f0f2ed;padding:17px 22px;line-height:2.6}#topics button{margin-right:25px}sup{margin-left:5px;font:11px Arial}.chosen{text-decoration:underline;text-underline-offset:5px}#status{padding:15px 0;border-bottom:1px solid #ccc;font-size:14px}
+#status button{float:right}.meta{gap:12px;font:14px Arial;color:#5f645f;line-height:1.8}.meta time{letter-spacing:.45px}.meta button{color:#065549}.meta i{font-style:normal;color:#aaa}.meta div{display:flex;gap:11px}
+.row{padding:33px 0;border-bottom:1px solid #caccc7;display:grid;gap:5%;grid-template-columns:22% 1fr 30px;align-items:start}
+.row .meta{display:block}.row .meta div{margin-top:6px}.headline{font:inherit;letter-spacing:inherit;text-align:left}
+h2{font-size:29px;line-height:1.4;text-wrap:pretty}p{margin:9px 0 0;font-size:16px;line-height:1.8;color:#505550;max-width:730px}
+.go{font:25px Georgia;margin-top:4px;color:#065549}.row:hover .headline{color:#065549}
+.feature{display:grid;grid-template-columns:57% 43%;align-items:center;padding:34px 0;border-bottom:1px solid #515853}
+.feature img,.story img{width:100%;height:270px}.feature h2{font-size:38px;margin:12px 0}.feature p{font-size:17px}.feature .read{margin-top:21px;color:#065549}
+.B .row{grid-template-columns:1fr 30px;gap:8px}.B .row .meta{display:flex;grid-column:1/-1}.B .row .meta div{margin-top:0}.B .row p{max-width:950px}.B .row{padding:25px 0}
+.C .row{grid-template-columns:15% 1fr 23% 20px;align-items:center;gap:2%;padding:23px 0}.C .row h2{font-size:23px}.C .row p{grid-column:2/-1;margin:0 0 13px}.C .row p button{color:#065549;margin-left:18px}.C .row .meta div{margin:0}.C .row .go{margin:0;font:22px Arial}
+.story{max-width:760px;margin:36px auto 60px}.story h1{font-size:41px;line-height:1.4;margin:14px 0 30px}.story .meta{margin:39px 0 16px}.story p{font-size:19px;line-height:1.95;color:#202322;margin:20px 0}.story h3{font-size:24px;margin-top:44px;padding-bottom:14px;border-bottom:1px solid}.story .next{display:block;text-align:left;padding:18px 0;border-bottom:1px solid #ccc;width:100%;font:21px/1.38 Georgia,Batang,serif}.next small{display:block;font:14px/1.7 Arial;text-transform:none;margin-top:7px;letter-spacing:0}.return{color:#065549;font-size:15px}.story .end{margin:22px 0 0;display:flex;justify-content:space-between;gap:16px;font-size:14px}
+a{text-decoration:none;color:inherit}footer{padding:28px 0 60px;font-size:14px}button:focus-visible{outline:2px solid #065549}
+@media(max-width:850px){article{padding:0 20px}header{padding:20px 0}.logo{font-size:22px}.logo small{font-size:10px}#bar span{width:100%;text-align:center}#bar button{font-size:12px;padding:6px 9px}.controls{padding:27px 0 17px;gap:12px;justify-content:space-between}.controls input{width:100%;order:3}.controls h1{font-size:42px}.row,.C .row,.B .row{display:block;position:relative;padding:22px 0}.row .meta,.B .row .meta{display:flex;gap:10px;margin-bottom:8px}.row .meta div{margin:0}.go{position:absolute;top:18px;right:0}.meta,.meta button{font-size:12px}.meta div{gap:7px}.C .row .meta{margin:0}.C .row h2,h2{font-size:22px;margin:6px 0}.C .row p{margin-top:10px}.feature{display:flex;flex-direction:column-reverse;align-items:stretch;padding:15px 0 23px}.feature img{height:164px;margin-bottom:13px}.feature h2{font-size:26px}.feature p,p{font-size:15px}.story h1{font-size:30px}.story p{font-size:17px}.story img{height:230px}footer{font-size:12px}}
+.art{display:block;width:100%}.art svg{display:block}.story .next{padding:15px 0}.story .next small{font-size:14px}
+.story .maprow{display:flex;align-items:center;gap:16px}.maprow img{width:24%;background:#f0f2ed}.maprow span{flex:1}.maprow strong{font:14px Arial;color:#065549}
+dialog{width:min(860px,94vw);border:1px solid #889691;background:#fafaf7;color:#202322;padding:22px;max-height:94vh}
+dialog::backdrop{background:#162b2466}dialog h2{font-size:24px}dialog p{font-size:14px}dialog a{color:#065549;text-decoration:underline}
+dialog .line{justify-content:space-between}#zoom{display:block;overflow:auto;max-height:55vh;margin:12px 0;background:#f2f3ef}#zoom img{display:block;margin:auto;width:100%;height:54vh;object-fit:contain}#zoom.big img{width:1400px;height:auto}#zoom.big{cursor:zoom-out}
+@media(max-width:650px){.maprow img{width:26%}.story .maprow{font-size:18px;gap:10px}.maprow strong{font-size:12px}.story h3{font-size:21px}.story .next{font-size:18px}.story .art svg{height:190px}}
+ .feature.typeonly{display:block;padding:49px 0 45px}
+.typeonly h2{font-size:clamp(38px,3.55vw,48px);line-height:1.25;margin:19px 0 17px;text-wrap:balance}
+.typeonly p{max-width:720px;line-height:1.8;font-size:18px;text-wrap:pretty}
+.typeonly .read{margin-top:24px}
+@media(max-width:850px){.feature.typeonly{padding:30px 0 28px}.typeonly h2{font-size:clamp(28px,7.6vw,35px);margin:15px 0 12px}.typeonly p{font-size:16px}.typeonly .read{margin-top:17px}}
+
+#navlinks [aria-current]{text-decoration:underline;text-underline-offset:6px}
+[hidden]{display:none!important}.feature img,.story img{object-fit:contain}.story .maprow img{height:92px}
+body{overflow-wrap:anywhere}.headline:hover{text-decoration:none}.row .meta{padding-right:18px}
+.empty{padding:36px 0 54px;border-bottom:1px solid #caccc7}.empty a{display:inline-block;margin-top:24px}
+#topics button{padding:0}.story .next:hover{color:#065549;text-decoration:none}
+@media(max-width:850px){#navlinks.open span{display:block}.feature img{width:100%}.row .meta{padding-right:32px}.art{width:100%}}
+.intro{margin-right:auto}.guide{margin-top:10px;color:#545755;line-height:1.5;font-size:16px}.subtitle{display:block;font:italic 20px/1.3 Georgia,serif;letter-spacing:0;color:#545755;margin-top:6px;text-wrap:pretty}.story h1 .subtitle,.feature .subtitle{font-size:24px}.headline span:lang(ko){word-break:keep-all}@media(max-width:720px){.subtitle,.feature .subtitle,.story h1 .subtitle{font-size:17px}.guide{font-size:14px}.intro{width:100%}}</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const $=s=>document.querySelector(s), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const doc=JSON.parse($('#entries').textContent)
+const data=(doc.posts||doc).sort((a,b)=>b.date.localeCompare(a.date))
+const works=JSON.parse($('#works').textContent),tags=[...new Set(data.flatMap(p=>p.tags||[]))].sort((a,b)=>a.localeCompare(b,'ko'))
+const term=$('.controls input'),items=$('#items'),reader=$('#reader'),archive=$('#archive')
+let tag='',pos=0
+const names=doc.topics||{'주거':'Housing','주택':'Housing','부동산':'Real estate','지역':'Regions','정치':'Politics','공간':'Space','정치와 공간':'Politics & Space','불평등':'Inequality','가족':'Family','교육':'Education','노동':'Work','일':'Work','시간':'Time','기술':'Technology','도시':'Cities','지도':'Maps','데이터':'Data','사회':'Society','선거':'Elections','복지':'Welfare','환경':'Environment','민주주의':'Democracy','이주':'Migration','사회정책':'Social policy','삶의 질':'Well-being','자산':'Wealth','계층':'Social class','경제':'Economy','정치경제':'Political economy'}
+const topic=t=>Object.hasOwn(names,t)?names[t]:t
+const titles=p=>'<span lang="ko">'+esc(p.title)+'</span>'+(p.title_en?.trim()?'<span class="subtitle">'+esc(p.title_en.trim())+'</span>':'')
+const words=p=>[p.title,p.title_en,...(p.tags||[]).map(topic),p.summary,...(p.tags||[]),...(p.body||[])].join(' ').toLowerCase()
+const label=p=>p.date.replaceAll('-','. ')
+const meta=p=>'<div class="meta"><time>'+label(p)+'</time><div>'+(p.tags||[]).map(t=>'<button data-tag="'+esc(t)+'">'+esc(topic(t))+'</button>').join('<i>·</i>')+'</div></div>'
+const br=p=>/^https:\/\/brunch\.co\.kr\//.test(p.brunch)?esc(p.brunch):''
+const url=p=>p.body?.length?'href="#post-'+p.id+'"':'href="'+br(p)+'" target="_blank" rel="noopener"'
+const read=p=>p.body?.length?'Read　→':'Read on Brunch ↗'
+const image=p=>'<img src="'+esc(p.image)+'" alt="'+esc(p.alt||p.title)+'">'
+const heading=p=>'<h2><a class="headline" '+url(p)+'>'+titles(p)+'</a></h2>'
+function draw(){
+ const q=term.value.trim().toLowerCase(),hits=data.filter(p=>words(p).includes(q))
+ const rows=hits.filter(p=>!tag||p.tags?.includes(tag))
+ const featured=(!tag&&!q)&&rows.find(p=>p.featured===true)
+ $('#topics').innerHTML=['',...tags].map(t=>'<button class="'+(tag===t?'chosen':'')+'" data-tag="'+esc(t)+'">'+esc(topic(t)||'All')+'<sup>'+hits.filter(p=>!t||p.tags?.includes(t)).length+'</sup></button>').join('')
+ $('#status').hidden=!tag&&!q
+ $('#status').innerHTML='<button data-reset>Reset ×</button>'+esc(tag?topic(tag)+'　·　':'')+rows.length+(rows.length===1?' result':' results')
+ let s=''
+ if(featured){
+ const p=featured
+ s='<div class="feature '+(p.image?'':'typeonly')+'"><div><small class="accent">Featured　 /　 '+label(p)+'</small>'+heading(p)+'<p lang=ko>'+esc(p.summary)+'</p><a class="read" '+url(p)+'>'+read(p)+'</a></div>'+(p.image?'<a class="art" '+url(p)+'>'+image(p)+'</a>':'')+'</div>'
+ }
+ items.innerHTML=s+rows.filter(p=>p!==featured).map(p=>'<div class="row">'+meta(p)+'<div>'+heading(p)+'<p lang=ko>'+esc(p.summary)+'</p></div><a class="go" aria-label="'+read(p)+'" '+url(p)+'>'+(p.body?.length?'→':'↗')+'</a></div>').join('')
+ if(!rows.length)items.innerHTML=data.length?'<p>No matching essays.</p>':'<div class="empty"><p>Essays will appear here soon.</p><a class="accent" href="https://brunch.co.kr/@hsw400" target="_blank" rel="noopener">Read on Brunch ↗</a></div>'
+ if(!data.length){term.hidden=true;$('#choose').hidden=true}
+}
+items.addEventListener('error',e=>{const art=e.target.closest('.feature .art');if(art){art.parentElement.classList.add('typeonly');art.remove()}},true)
+$('#choose').onclick=()=>{let v=$('#topics');v.hidden=!v.hidden;$('#choose').textContent='Topics　'+(v.hidden?'＋':'−');$('#choose').setAttribute('aria-expanded',!v.hidden)}
+term.oninput=draw
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-tag],[data-reset]')
+ if(!b)return
+ if(b.hasAttribute('data-reset'))term.value=''
+ tag=b.dataset.tag||'';$('#topics').hidden=true;$('#choose').textContent='Topics　＋';$('#choose').setAttribute('aria-expanded','false')
+ pos=0;draw();if(location.hash)location.hash='';else scrollTo(0,0)
+})
+function display(){
+ $('.lang').href='writing.html'+location.hash
+ const p=data.find(p=>'#post-'+p.id===location.hash&&p.body?.length)
+ if(!p){archive.hidden=false;reader.hidden=true;document.title='Writing | Seungwoo Han';scrollTo(0,pos);return}
+ if(!archive.hidden)pos=scrollY
+ archive.hidden=true;reader.hidden=false;document.title=p.title+' | Seungwoo Han'
+ const other=data.map(x=>[x,(x.tags||[]).filter(t=>p.tags?.includes(t)).length]).filter(([x,n])=>n&&x!==p).sort((a,b)=>b[1]-a[1]).slice(0,2)
+ const refs=(p.doi||[]).map(d=>works[d.toLowerCase()]).filter(Boolean)
+ reader.innerHTML='<div class="story"><a href="#" class="return">←　Back to Writing</a>'+meta(p)+'<h1>'+titles(p)+'</h1>'+(p.image?'<div class="art">'+image(p)+'</div>':'')+p.body.map(a=>'<p lang=ko>'+esc(a)+'</p>').join('')+'<div class="end"><a href="#">← Writing</a>'+(br(p)?'<a href="'+br(p)+'" target="_blank" rel="noopener">Read on Brunch ↗</a>':'')+'</div>'+
+ (other.length?'<h3>More to read</h3>'+other.map(([x])=>'<a class="next" '+url(x)+'>'+titles(x)+(x.body?.length?' →':' ↗')+'<small>'+esc(x.tags.map(topic).join(' · '))+'</small></a>').join(''):'')+
+ (refs.length?'<h3>Related research</h3>'+refs.map(a=>'<a class="next" href="https://doi.org/'+esc(a.doi)+'" target="_blank" rel="noopener">'+esc(a.title)+' ↗<small>'+esc(a.author+' · '+a.journal+', '+a.year)+'</small></a>').join(''):'')+
+ relatedMaps(p)+'</div>'
+ scrollTo(0,0)
+}
+function relatedMaps(p){
+ const list=works._relatedMaps?.[p.id]
+ if(!Array.isArray(list)||!list.length)return ''
+ const en=1
+ return '<h3>'+(en?'Related data and maps':'관련 데이터와 지도')+'</h3>'+list.map(m=>{
+ const wave=m.id==='urban-waves'
+ const href=(wave?'urban-waves':'maps')+(en?'':'-ko')+'.html'+(wave?'':'?item='+encodeURIComponent(m.id))
+ const kind=m.type==='map'?(en?'View map':'지도 보기'):(en?'View chart':'그래프 보기')
+ const img=m.image?'<img alt="" src="'+esc(m.image)+'">':''
+ return '<a class="next maprow" href="'+esc(href)+'">'+img+'<span>'+esc(m.title[en]||m.title[0])+'<small>'+esc(m.year)+'</small></span><strong>'+kind+' →</strong></a>'
+ }).join('')
+}
+window.addEventListener('hashchange',display)
+draw();display()
+})
+
+
+</script>
+<link rel="stylesheet" href="mobile.css" media="(max-width:850px)">
+<script defer="" src="mobile.js"></script>
+</head>
+<body>
+<article id="home">
+<header>
+<a class="logo" href="./index.html">Seungwoo Han</a>
+<nav>
+<div id="navlinks">
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a aria-current="page" href="writing-en.html">Writing</a>
+<a href="maps.html">Data &amp; Maps</a>
+<a href="teaching.html">Teaching</a>
+<a href="cv.html">CV</a>
+</div>
+<a class="lang" href="writing.html">한국어</a>
+<button class="mobile" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('navlinks').classList.toggle('open'))">☰</button>
+</nav>
+</header>
+<main><header id="title-block-header" class="quarto-title-block"></header>
+<div id="archive">
+<div class="controls"><div class="intro"><div role="heading" aria-level="1" class="pageTitle">Writing</div><div class="guide">I write in Korean about politics, society, and everyday life.</div></div><button id="choose" aria-expanded="false">Topics　＋</button><input type="search" aria-label="Search essays and topics" placeholder="Search essays and topics"></div>
+<div id="topics" hidden=""></div><div id="status" hidden="" aria-live="polite"></div>
+<div id="items"></div>
+</div>
+<div id="reader" hidden=""></div>
+<noscript>Enable JavaScript to view essays.</noscript>
+</main>
+<footer><a href="https://brunch.co.kr/@hsw400" target="_blank" rel="noopener">Brunch profile ↗</a><button onclick="window.scrollTo(0,0)">Back to top ↑</button></footer>
+</article>
+<dialog id="viewer"></dialog>
+<script type="application/json" id="entries">{
+  "version": 2,
+  "topics": {
+    "주거": "Housing",
+    "주택": "Housing",
+    "부동산": "Real estate",
+    "지역": "Regions",
+    "정치": "Politics",
+    "공간": "Space",
+    "정치와 공간": "Politics & Space",
+    "불평등": "Inequality",
+    "가족": "Family",
+    "교육": "Education",
+    "노동": "Work",
+    "일": "Work",
+    "시간": "Time",
+    "기술": "Technology",
+    "도시": "Cities",
+    "지도": "Maps",
+    "데이터": "Data",
+    "사회": "Society",
+    "선거": "Elections",
+    "복지": "Welfare",
+    "환경": "Environment",
+    "민주주의": "Democracy",
+    "이주": "Migration",
+    "사회정책": "Social policy",
+    "삶의 질": "Well-being",
+    "자산": "Wealth",
+    "계층": "Social class",
+    "경제": "Economy",
+    "정치경제": "Political economy",
+    "인공지능": "Artificial Intelligence",
+    "기후변화": "Climate Change",
+    "능력주의": "Meritocracy"
+  },
+  "posts": [
+    {
+      "id": "essay-201ee467-d26c-4f0c-a66d-f3abac614692",
+      "title": "나는 왜 정치학자이면서 빈집을 연구하는가",
+      "title_en": "Why Does a Political Scientist Study Empty Homes?",
+      "date": "2026-12-28",
+      "summary": "빈집에 관한 논문을 썼다. 정치학자가 어쩌다 빈집까지 연구하게 되었을까 싶겠지만, 시작은 꽤 오래전부터 관심을 갖고 있던 투표율에 관한 궁금증이었다.",
+      "body": [
+        "빈집에 관한 논문을 썼다. 정치학자가 어쩌다 빈집까지 연구하게 되었을까 싶겠지만, 시작은 꽤 오래전부터 관심을 갖고 있던 투표율에 관한 궁금증이었다.",
+        "누가 투표를 하고 누가 투표를 하지 않는가. 정치학에서 오랫동안 다뤄온 질문이다. 소득이나 학력에 따라 투표에 참여하는 정도가 다른지, 경제적 불평등이 심한 사회에서는 가난한 사람들이 투표에 덜 참여하는지에 관해 몇 편의 논문을 쓰기도 했다.",
+        "고향은 지방의 작은 도시다. 해마다 인구가 조금씩 줄고 있다. 고향에 갈 때면 인근 군 지역에 빈집이 늘어나는 모습도 어렵지 않게 볼 수 있다. 지방의 인구 감소야 뉴스에서 워낙 자주 접하는 이야기지만, 어릴 적부터 눈에 익은 동네가 조금씩 변해가는 모습을 지켜보는 기분은 사뭇 다르다.",
+        "빈집이 한두 채 생기는 일이야 어느 동네에서나 있을 수 있다. 옆집에 살던 사람이 이사를 가고 한동안 비어 있던 집에 누군가 새로 이사를 오면 그만이다. 그런데 몇 년이 지나도록 이사 오는 사람이 없다. 길 건너에도 그런 집이 하나둘 생긴다. 동네에서 장사를 하던 사람들도 슬슬 가게를 정리하기 시작한다.",
+        "이런 동네에서 선거를 앞두고 지역을 발전시키겠다는 후보들의 공약을 들으면 어떤 생각이 들까. 지난 선거에서도, 그전 선거에서도 비슷한 이야기를 들었을 텐데 말이다.",
+        "평소 투표율에 관심을 두고 있다 보니 빈집을 보면서도 그 동네에 남아 있는 사람들은 여전히 투표를 하러 갈지 궁금해졌다.",
+        "동료 연구자와 함께 전국 252개 시군구의 빈집 비율과 2016년부터 2022년까지 치러진 네 차례의 대선과 총선 투표율을 살펴봤다. 빈집 비율이 높은 지역일수록 투표율이 낮았다. 같은 지역에서도 빈집 비율이 높아진 시기에 투표율이 낮아지는 경향이 있었다.",
+        "물론 이 결과만으로 앞서 짐작한 대로 사람들이 정치에 대한 기대를 접었다고 말할 수는 없다. 지역 경제가 어려워지면서 빈집이 늘고 투표율도 함께 낮아졌을 가능성이 있다. 무엇보다 이번 연구에서는 그곳에 사는 사람들에게 직접 물어보지 못했다.",
+        "고향을 비롯해 인구가 줄어드는 지역에서는 총선을 앞두고 선거구 획정이 늘 관심사다. 이웃 지역과 선거구가 합쳐져 지역 사정을 대변해 줄 국회의원이 한 명이라도 줄어들까 걱정한다.",
+        "그런데 이번 연구를 하면서 조금 다른 걱정이 생겼다.",
+        "가뜩이나 유권자가 적은 지역에 투표하러 나오는 사람마저 적다면, 정치인들은 그곳의 사정에 얼마나 관심을 기울일까."
+      ],
+      "tags": [
+        "주거",
+        "정치",
+        "지역"
+      ],
+      "brunch": "",
+      "image": "",
+      "alt": "",
+      "doi": [
+        "10.1177/10780874251412719"
+      ],
+      "maps": [],
+      "featured": true
+    },
+    {
+      "id": "essay-4af4d0ba-44d6-4bad-a11b-8eeee8b9016d",
+      "title": "집을 가진 사람은 왜 노력을 더 믿을까",
+      "title_en": "Why Do Homeowners Put More Faith in Hard Work?",
+      "date": "2026-12-29",
+      "summary": "몇 년 전 집값이 한창 오르던 무렵, 문득 궁금해진 게 있었다. 집값이 올라 재산이 꽤 늘어난 사람들은 경제적으로 성공하는 데 개인의 노력이 얼마나 중요하다고 생각할까.",
+      "body": [
+        "몇 년 전 집값이 한창 오르던 무렵, 문득 궁금해진 게 있었다. 집값이 올라 재산이 꽤 늘어난 사람들은 경제적으로 성공하는 데 개인의 노력이 얼마나 중요하다고 생각할까.",
+        "처음에는 아무래도 운이 더 중요하다고 생각하지 않을까 싶었다. 몇 년을 꼬박 일해서 모을 수 있는 돈보다 한 해 동안 오른 집값이 더 큰 경우도 적지 않았으니 말이다. 그렇다고 집값이 오른 해에 유독 일을 열심히 했을 리도 없다.",
+        "그런데 막상 집을 산 사람에게 운이 좋았다고 하면 꽤 서운해할 수도 있겠다 싶었다.",
+        "남들 쓸 때 안 쓰고 모은 돈이다. 주말마다 집을 보러 다녔고, 덜컥 집을 샀다가 가격이 떨어지면 어쩌나 싶어 몇 달을 망설였다. 그 돈을 다 빌려서 감당할 수 있겠느냐며 주변에서 말리기도 했다. 돌이켜보면 그때 무리해서라도 집을 사길 참 잘했다 싶을 것이다.",
+        "여기까지는 충분히 이해가 간다. 그런데 그 무렵 집을 사지 못한 사람들에 대해서는 어떤 생각이 들까.",
+        "조금 더 아껴서 돈을 모았더라면, 그때 좀 무리를 해서라도 집을 샀더라면 지금쯤 저렇게 고생하지 않아도 될 텐데 하는 생각이 들지는 않을까.",
+        "한국의 패널조사 자료를 들여다봤다. 집을 가진 사람들은 집값이 오를수록 경제적 성공과 실패가 개인의 노력에 달려 있다고 생각하는 경향이 강해졌다. 우리 사회의 소득분배도 좀 더 공정하다고 여겼다. 한국의 부동산 시장이 워낙 유별나서 그런가 싶어 34개국의 조사 자료를 살펴봤는데, 비슷한 양상이 나타났다.",
+        "집을 마련하기까지 얼마나 애를 썼는지는 대개 본인이 가장 잘 안다. 반면 비슷한 시기에 집을 사려고 했던 다른 사람이 얼마나 애를 썼는지는 알 도리가 없다.",
+        "가령 같은 아파트에 전세로 살던 두 가구가 있었다고 하자. 한 집은 대출을 받아 살던 집을 샀고, 다른 집은 대출을 조금이라도 덜 받으려고 2년만 더 돈을 모으기로 했다.",
+        "그사이 집값이 3억 원 올랐다.",
+        "아마 두 번째 집에서는 두고두고 그때 집을 샀어야 했다는 이야기가 나올 것이다. 첫 번째 집에서도 조금만 더 늦었으면 큰일 날 뻔했다는 이야기를 할지 모르겠다.",
+        "그런데 집값이 3억 원 떨어졌더라면 어땠을까.",
+        "누가 더 부지런히 살았는지는 여전히 알 수 없지만, 누가 더 성실하게 살아온 사람으로 보일지는 꽤 달라졌을 것 같다."
+      ],
+      "tags": [
+        "능력주의",
+        "불평등",
+        "주거"
+      ],
+      "brunch": "",
+      "image": "",
+      "alt": "",
+      "doi": [
+        "10.1177/00323217231176677"
+      ],
+      "maps": [],
+      "featured": false
+    }
+  ]
+}
+</script>
+<script type="application/json" id="works">{"10.1177/00323217231176677":{"author":"Seungwoo Han, Hyeok Yong Kwon","doi":"10.1177/00323217231176677","journal":"Political Studies","title":"Home Ownership, House Prices, and Belief in Meritocracy: Evidence from South Korea and 34 Countries","year":"2024"},"10.1177/10780874251412719":{"author":"Yookyung Lee, Seungwoo Han","doi":"10.1177/10780874251412719","journal":"Urban Affairs Review","title":"Housing Vacancy, Structural Decline, and Voter Turnout in South Korea","year":"2027"},"_relatedMaps":{"essay-201ee467-d26c-4f0c-a66d-f3abac614692":[{"id":"viz-a4e1af39-846d-40fc-97b8-4c85ef0abb06","image":"map-images/379f5a6b-d6f9-40b4-8020-43b0b8933cf1.webp","title":["빈집은 어디에서 늘어났을까","Where Have Housing Vacancy Rates Risen in South Korea?"],"type":"map","year":"2015 · 2023"}],"essay-4af4d0ba-44d6-4bad-a11b-8eeee8b9016d":[{"id":"viz-9a22192c-c2af-46f1-b46d-7228ca6d9740","image":"map-images/e48409e1-bb74-471f-ac86-2cc71766552a.webp","title":["집값이 오르면 가난을 바라보는 시선도 달라질까","Do Rising House Prices Change How We See Poverty?"],"type":"chart","year":"2007–2019"}]}}</script>
+
+
+</body></html>

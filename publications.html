@@ -1,0 +1,175 @@
+<html lang="en"><head>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/tabby.min.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-html-640605f58ae58ee79329c070719e555b.min.css" rel="stylesheet" append-hash="true" data-mode="light">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publications | Seungwoo Han</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.top,.tools,.yr,.meta,.row{display:flex;align-items:center;justify-content:space-between}
+.top{margin:46px 0 39px;align-items:baseline;gap:24px}
+.pubheading{font-family:Georgia,"Liberation Serif","Noto Serif CJK KR",Batang,serif;letter-spacing:-.035em;line-height:1.08;font-size:clamp(43px,5vw,64px)}
+.tools{gap:24px}input,select{display:block;font:14px Arial;background:none;color:inherit;border:0;border-bottom:1px solid #a5aaa6;padding:10px 0;border-radius:0}input{width:230px}
+#navlinks b{font-weight:400;border-bottom:1px solid;padding-bottom:4px}
+.grid2{display:grid;grid-template-columns:21% 1fr;gap:5%;align-items:start}
+#topics{position:sticky;top:24px;border-top:1px solid;padding-top:20px}
+.tag{font-size:11px;margin-bottom:26px}
+#topics button{display:block;padding:0;margin-bottom:20px;line-height:1.45;text-align:left;font-size:15px}
+#topics button.active,.doi,.yr h2,.title:hover,#topics button:hover{color:#065549}
+.active{font-weight:bold;text-decoration:underline;text-underline-offset:6px}
+.yr{border-top:1px solid;padding:12px 0 1px}.yr h2{font-size:32px}.yr span{font-size:13px;color:#656961}
+.row{align-items:baseline;gap:28px;padding:19px 0 23px;border-bottom:1px solid #d6d8d2}
+.row:last-child{border:0;padding-bottom:42px}
+.title{font:24px/1.27 Georgia,'Liberation Serif',serif;letter-spacing:-.45px;text-wrap:pretty;display:block}
+.doi{white-space:nowrap;font-size:13px}
+.meta{display:block;font-size:14px;line-height:1.6;color:#545755;margin-top:9px}
+.meta strong{color:#202322;font-weight:600}i{font:italic 16px Georgia,serif}
+footer{border-top:1px solid}html{scroll-padding-top:18px}
+@media(max-width:850px){.grid2,.top{display:block}.top{margin:30px 0 21px}.tools{margin-top:18px;gap:10px}input{width:60%}#topics{position:static;border:none;padding:0 0 20px;display:flex;flex-wrap:wrap;gap:13px 18px}#topics button{font-size:13px;margin:0}.tag{display:none}.title{font-size:21px}.meta i{display:block;margin-top:3px}.meta span{display:none}.row{display:block;padding:18px 0}.doi{display:inline-block;margin-top:9px}.yr h2{font-size:27px}.row:last-child{padding-bottom:30px}.logo small{font-size:10px}}
+
+#side{position:sticky;top:24px;align-self:start}#topics{position:static}
+#side .tools{flex-direction:column;align-items:stretch;gap:10px;padding:11px 0 30px;border-top:1px solid}
+#side input{width:100%;min-width:0}#side .tools+#topics{border:none;padding-top:7px}
+
+[hidden]{display:none!important}
+#navlinks [aria-current]{text-decoration:underline;text-underline-offset:6px}
+#side{max-height:calc(100vh - 40px);overflow:auto}
+.title{overflow-wrap:anywhere}
+@media(max-width:850px),(max-height:600px){#side{position:static;max-height:none;overflow:visible}}
+@media(max-width:850px){#side .tools{margin:0;flex-direction:row;padding:0 0 22px;border:none}#side input{width:60%}}
+@media print{#side,.tools,nav{display:none}.grid2{display:block}.row{break-inside:avoid}}
+.doi::after{content:"";display:inline-block;width:.74em;height:.74em;margin-left:.32em;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 11L11 1M2 1H11V10' fill='none' stroke='%23065549' stroke-width='1.45'/%3E%3C/svg%3E")}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const q=document.querySelector('input'),year=document.querySelector('select'),buttons=[...document.querySelectorAll('#topics button')],ko=document.documentElement.lang==='ko'
+ const groups=[...document.querySelectorAll('.yearblock')]
+ for(const g of groups)year.add(new Option(g.id.slice(1),g.id.slice(1)))
+ let field=''
+ function update(){
+   let total=0
+   for(const g of groups){
+     let count=0
+     for(const row of g.querySelectorAll('.row')){
+       row.hidden=!!((year.value && g.id!=='y'+year.value)||!row.dataset.fields.includes(field)||!row.innerTextForSearch.includes(q.value.trim().toLowerCase()))
+       if(!row.hidden)count++
+     }
+     g.hidden=!count
+     g.querySelector('.yr span').textContent=count+(ko?'편':count===1?' article':' articles')
+     total+=count
+   }
+   document.querySelector('#empty').hidden=!!total
+   buttons.forEach(b=>{b.classList.toggle('active',b.value===field);b.setAttribute('aria-pressed',b.value===field)})
+   if(scrollY>150)scrollTo(0,0)
+ }
+ document.querySelectorAll('.row').forEach(row=>row.innerTextForSearch=row.textContent.toLowerCase())
+ q.oninput=year.onchange=update
+ buttons.forEach(b=>b.onclick=()=>{field=b.value;update()})
+ update()
+})
+</script>
+<link rel="stylesheet" href="mobile.css" media="(max-width:850px)">
+<script defer="" src="mobile.js"></script>
+</head>
+<body>
+<article id="home">
+<header>
+<a class="logo" href="./index.html">Seungwoo Han</a>
+<nav>
+<div id="navlinks">
+<a href="research.html">Research</a>
+<a aria-current="page" href="publications.html">Publications</a>
+<a href="writing-en.html">Writing</a>
+<a href="maps.html">Data &amp; Maps</a>
+<a href="teaching.html">Teaching</a>
+<a href="cv.html">CV</a>
+</div>
+<a class="lang" href="publications-ko.html">한국어</a>
+<button class="mobile" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('navlinks').classList.toggle('open'))">☰</button>
+</nav>
+</header>
+<main><header id="title-block-header" class="quarto-title-block"></header>
+<div class="top"><div class="pubheading" role="heading" aria-level="1">Publications</div></div>
+<div class="grid2">
+<div id="side">
+<div class="tools">
+<input type="search" placeholder="Search titles, authors, journals" aria-label="Search titles, authors, journals">
+<select aria-label="Year"><option value="">All years</option></select>
+</div>
+<div id="topics">
+<div class="tag">Research areas</div>
+<button value="">All</button>
+<button value="1">Wealth &amp; Inequality</button>
+<button value="2">Technology &amp; Political Economy</button>
+<button value="3">Political Behavior &amp; Public Opinion</button>
+<button value="4">Cities &amp; Regions</button>
+<button value="5">Social Policy &amp; Well-Being</button>
+</div></div>
+<div id="list">
+<div class="yearblock" id="y2027"><div class="yr"><h2>2027</h2><span></span></div><div class="row" data-fields="34"><div><a class="title" href="https://doi.org/10.1177/10780874251412719" target="_blank" rel="noopener">Housing Vacancy, Structural Decline, and Voter Turnout in South Korea</a><div class="meta">Yookyung Lee, <strong>Seungwoo Han</strong><span>　·　</span><i>Urban Affairs Review</i></div></div><a class="doi" href="https://doi.org/10.1177/10780874251412719" target="_blank" rel="noopener">DOI</a></div></div>
+<div class="yearblock" id="y2026"><div class="yr"><h2>2026</h2><span></span></div><div class="row" data-fields="12"><div><a class="title" href="https://doi.org/10.1080/19331681.2026.2752114" target="_blank" rel="noopener">Recognition without obligation: AI, asset position, and the limits of structural explanations</a><div class="meta">Yookyung Lee, <strong>Seungwoo Han</strong><span>　·　</span><i>Journal of Information Technology &amp; Politics</i></div></div><a class="doi" href="https://doi.org/10.1080/19331681.2026.2752114" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="23"><div><a class="title" href="https://doi.org/10.1080/09692290.2026.2627938" target="_blank" rel="noopener">Between trust and suspicion: affective framing and informal protectionism toward Korean and Chinese technology firms in Korean media</a><div class="meta">Seungwoo Han<span>　·　</span><i>Review of International Political Economy</i></div></div><a class="doi" href="https://doi.org/10.1080/09692290.2026.2627938" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="3"><div><a class="title" href="https://doi.org/10.1016/j.electstud.2026.103137" target="_blank" rel="noopener">When marriage ends: Divorce and the erosion of conservative political alignment</a><div class="meta">Seungwoo Han<span>　·　</span><i>Electoral Studies</i></div></div><a class="doi" href="https://doi.org/10.1016/j.electstud.2026.103137" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="35"><div><a class="title" href="https://doi.org/10.1177/0143831x261510892" target="_blank" rel="noopener">Essential but differently valued: Remote work and the evaluation of labor claims</a><div class="meta">Seungwoo Han<span>　·　</span><i>Economic and Industrial Democracy</i></div></div><a class="doi" href="https://doi.org/10.1177/0143831x261510892" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="145"><div><a class="title" href="https://doi.org/10.1016/j.wss.2026.100357" target="_blank" rel="noopener">When stability becomes immobility: The emotional toll of commuting and homeownership</a><div class="meta">Yookyung Lee, <strong>Seungwoo Han</strong><span>　·　</span><i>Wellbeing, Space and Society</i></div></div><a class="doi" href="https://doi.org/10.1016/j.wss.2026.100357" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="45"><div><a class="title" href="https://doi.org/10.1007/s11482-026-10626-2" target="_blank" rel="noopener">Vegetation Density and Emotional Resilience: The Role of Greenness in Reducing Negative Affect in South Korea</a><div class="meta">Yookyung Lee, Changhyun Jun, Hyochan Kim, <strong>Seungwoo Han</strong>, Jongjin Baik<span>　·　</span><i>Applied Research in Quality of Life</i></div></div><a class="doi" href="https://doi.org/10.1007/s11482-026-10626-2" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="15"><div><a class="title" href="https://doi.org/10.1057/s41599-026-10494-z" target="_blank" rel="noopener">Bricks of belonging: homeownership loneliness, and social cohesion among multicultural households in South Korea</a><div class="meta">Seungwoo Han<span>　·　</span><i>Humanities and Social Sciences Communications</i></div></div><a class="doi" href="https://doi.org/10.1057/s41599-026-10494-z" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="3"><div><a class="title" href="https://doi.org/10.1057/s41599-026-10052-7" target="_blank" rel="noopener">Crisis and grievance: object-specific threat framing in South Korean conservative media</a><div class="meta">Seungwoo Han<span>　·　</span><i>Humanities and Social Sciences Communications</i></div></div><a class="doi" href="https://doi.org/10.1057/s41599-026-10052-7" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="34"><div><a class="title" href="https://doi.org/10.1016/j.sftr.2026.102152" target="_blank" rel="noopener">Spatial scale and the interpretation of nuclear risk: National and local media in South Korea</a><div class="meta">Yookyung Lee, <strong>Seungwoo Han</strong><span>　·　</span><i>Sustainable Futures</i></div></div><a class="doi" href="https://doi.org/10.1016/j.sftr.2026.102152" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="34"><div><a class="title" href="https://doi.org/10.1177/00219096261470383" target="_blank" rel="noopener">Geography of grievance: Migration, memory, discrimination, and political identity in South Korea</a><div class="meta">Seungwoo Han<span>　·　</span><i>Journal of Asian and African Studies</i></div></div><a class="doi" href="https://doi.org/10.1177/00219096261470383" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="13"><div><a class="title" href="https://doi.org/10.1080/09644016.2026.2731576" target="_blank" rel="noopener">Recognized but restricted: environmental norms, structural position, and the politics of carbon constraint</a><div class="meta">Yookyung Lee, <strong>Seungwoo Han</strong><span>　·　</span><i>Environmental Politics</i></div></div><a class="doi" href="https://doi.org/10.1080/09644016.2026.2731576" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="3"><div><a class="title" href="https://doi.org/10.29152/KOIKS.2026.57.3.475" target="_blank" rel="noopener">Generational Divergence, Structural Cleavages, and Contingent Optimism in South Korean Unification Attitudes</a><div class="meta">Seungwoo Han<span>　·　</span><i>Korea Observer</i></div></div><a class="doi" href="https://doi.org/10.29152/KOIKS.2026.57.3.475" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="3"><div><a class="title" href="https://doi.org/10.1080/13510347.2025.2529360" target="_blank" rel="noopener">Democracy at a crossroads: polarization, authoritarian echoes, and the struggle for legitimacy in South Korea</a><div class="meta">Seungwoo Han<span>　·　</span><i>Democratization</i></div></div><a class="doi" href="https://doi.org/10.1080/13510347.2025.2529360" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="3"><div><a class="title" href="https://doi.org/10.1371/journal.pone.0352240" target="_blank" rel="noopener">Between Eagle and Dragon: Affective representations of the United States and China in South Korean Media</a><div class="meta">Seungwoo Han<span>　·　</span><i>PLOS ONE</i></div></div><a class="doi" href="https://doi.org/10.1371/journal.pone.0352240" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="13"><div><a class="title" href="https://doi.org/10.1080/21565503.2025.2539500" target="_blank" rel="noopener">The strongman phenomenon: Unpacking the role of subjective class</a><div class="meta">Seungwoo Han<span>　·　</span><i>Politics, Groups, and Identities</i></div></div><a class="doi" href="https://doi.org/10.1080/21565503.2025.2539500" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="34"><div><a class="title" href="https://doi.org/10.1016/j.cities.2025.106766" target="_blank" rel="noopener">Demographic decline, pragmatic talk: Local immigration discourse under demographic pressure in South Korea</a><div class="meta">Yookyung Lee, Byunghak Min, <strong>Seungwoo Han</strong><span>　·　</span><i>Cities</i></div></div><a class="doi" href="https://doi.org/10.1016/j.cities.2025.106766" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="3"><div><a class="title" href="https://doi.org/10.1080/14742837.2026.2644168" target="_blank" rel="noopener">From the margins to the ballot: discrimination, protest, and the revaluation of voting in South Korea</a><div class="meta">Seungwoo Han<span>　·　</span><i>Social Movement Studies</i></div></div><a class="doi" href="https://doi.org/10.1080/14742837.2026.2644168" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="13"><div><a class="title" href="https://doi.org/10.1017/S1468109925100224" target="_blank" rel="noopener">Between the ladder and the mirror: subjective class consciousness and voting under inequality in South Korea</a><div class="meta">Seungwoo Han<span>　·　</span><i>Japanese Journal of Political Science</i></div></div><a class="doi" href="https://doi.org/10.1017/S1468109925100224" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="3"><div><a class="title" href="https://doi.org/10.1017/S1468109926100346" target="_blank" rel="noopener">Cumulative electoral participation and procedural differentiation among migrants from authoritarian contexts</a><div class="meta">Seungwoo Han<span>　·　</span><i>Japanese Journal of Political Science</i></div></div><a class="doi" href="https://doi.org/10.1017/S1468109926100346" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="3"><div><a class="title" href="https://doi.org/10.1177/20578911261447330" target="_blank" rel="noopener">Voting the past: Political inertia and retrospective loyalty among South Korea's elderly</a><div class="meta">Seungwoo Han<span>　·　</span><i>Asian Journal of Comparative Politics</i></div></div><a class="doi" href="https://doi.org/10.1177/20578911261447330" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="3"><div><a class="title" href="https://doi.org/10.1007/s44216-025-00070-8" target="_blank" rel="noopener">Beyond the textbooks: myth or reality of education’s role in asian democratization?</a><div class="meta">Seungwoo Han<span>　·　</span><i>Asian Review of Political Economy</i></div></div><a class="doi" href="https://doi.org/10.1007/s44216-025-00070-8" target="_blank" rel="noopener">DOI</a></div></div>
+<div class="yearblock" id="y2025"><div class="yr"><h2>2025</h2><span></span></div><div class="row" data-fields="14"><div><a class="title" href="https://doi.org/10.1038/s42949-025-00264-2" target="_blank" rel="noopener">The geography of structural vulnerability: intersections of climate exposure, ecological insulation, and economic capacity</a><div class="meta">Yookyung Lee, <strong>Seungwoo Han</strong><span>　·　</span><i>npj Urban Sustainability</i></div></div><a class="doi" href="https://doi.org/10.1038/s42949-025-00264-2" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="15"><div><a class="title" href="https://doi.org/10.1093/ijpor/edaf029" target="_blank" rel="noopener">The Ripple Effects of Time Inequality on Perceived Autonomy and Social Trust: Evidence from South Korea and OECD Democracies</a><div class="meta"><strong>Seungwoo Han</strong>, Seulki Lee-Geiller<span>　·　</span><i>International Journal of Public Opinion Research</i></div></div><a class="doi" href="https://doi.org/10.1093/ijpor/edaf029" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="13"><div><a class="title" href="https://doi.org/10.1177/13691481241287184" target="_blank" rel="noopener">The erosion of democracy in an age of wealth inequality: Unravelling the impact of subjective socioeconomic stratification</a><div class="meta">Seungwoo Han<span>　·　</span><i>The British Journal of Politics and International Relations</i></div></div><a class="doi" href="https://doi.org/10.1177/13691481241287184" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="14"><div><a class="title" href="https://doi.org/10.1371/journal.pone.0320252" target="_blank" rel="noopener">Mapping the landscape of land inequality: A multi-level, data-driven exploration of land inequality in South Korea’s urban and regional spheres</a><div class="meta">Yookyung Lee, <strong>Seungwoo Han</strong><span>　·　</span><i>PLOS ONE</i></div></div><a class="doi" href="https://doi.org/10.1371/journal.pone.0320252" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="13"><div><a class="title" href="https://doi.org/10.1186/s40878-025-00457-9" target="_blank" rel="noopener">The political economy of immigrant homeownership: housing assets and conservative shifts in South Korea</a><div class="meta">Seungwoo Han<span>　·　</span><i>Comparative Migration Studies</i></div></div><a class="doi" href="https://doi.org/10.1186/s40878-025-00457-9" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="15"><div><a class="title" href="https://doi.org/10.1007/s11205-024-03481-x" target="_blank" rel="noopener">Homeownership, Income and Social Trust: Exploring Dynamics Between Homeownership, Income, and Individuals’ Perceptions of Autonomy and Social Trust in South Korea</a><div class="meta">Seungwoo Han<span>　·　</span><i>Social Indicators Research</i></div></div><a class="doi" href="https://doi.org/10.1007/s11205-024-03481-x" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="4"><div><a class="title" href="https://doi.org/10.1038/s42949-025-00242-8" target="_blank" rel="noopener">Climate change in your backyard: the role of local governments</a><div class="meta">Yookyung Lee, Jongjin Baik, <strong>Seungwoo Han</strong><span>　·　</span><i>npj Urban Sustainability</i></div></div><a class="doi" href="https://doi.org/10.1038/s42949-025-00242-8" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="45"><div><a class="title" href="https://doi.org/10.1038/s42949-025-00194-z" target="_blank" rel="noopener">From greenery to community: exploring the mediating role of loneliness in social cohesion</a><div class="meta">Yookyung Lee, <strong>Seungwoo Han</strong><span>　·　</span><i>npj Urban Sustainability</i></div></div><a class="doi" href="https://doi.org/10.1038/s42949-025-00194-z" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="15"><div><a class="title" href="https://doi.org/10.1007/s44216-025-00063-7" target="_blank" rel="noopener">Welfare regime divergence and Varieties of Capitalism: perceptions of subjective class and decommodification</a><div class="meta">Kee Young Park, <strong>Seungwoo Han</strong><span>　·　</span><i>Asian Review of Political Economy</i></div></div><a class="doi" href="https://doi.org/10.1007/s44216-025-00063-7" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="13"><div><a class="title" href="https://doi.org/10.3390/world6040132" target="_blank" rel="noopener">Perceived Inequality and Trust in Elections: The Role of Subjective Class Consciousness</a><div class="meta">Seungwoo Han<span>　·　</span><i>World</i></div></div><a class="doi" href="https://doi.org/10.3390/world6040132" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="24"><div><a class="title" href="https://doi.org/10.3390/land14050928" target="_blank" rel="noopener">Navigating the path to smart and sustainable cities: Insights from South Korea’s national strategic smart city program</a><div class="meta">Yookyung Lee, <strong>Seungwoo Han</strong>, Youngtae Cho<span>　·　</span><i>Land</i></div></div><a class="doi" href="https://doi.org/10.3390/land14050928" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="13"><div><a class="title" href="https://doi.org/10.1177/10245294241309072" target="_blank" rel="noopener">Exploring the nexus of house price, income, homeownership types, and electoral democracy: Heterogeneous effects of housing wealth on political outcomes in OECD countries</a><div class="meta">Seungwoo Han<span>　·　</span><i>Competition &amp; Change</i></div></div><a class="doi" href="https://doi.org/10.1177/10245294241309072" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="5"><div><a class="title" href="https://doi.org/10.18282/po4140" target="_blank" rel="noopener">Well-dying and psychological well-being: The role of social support in end-of-life peace</a><div class="meta">Kee Young Park, <strong>Seungwoo Han</strong><span>　·　</span><i>Psycho-Oncologie</i></div></div><a class="doi" href="https://doi.org/10.18282/po4140" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="13"><div><a class="title" href="https://doi.org/10.1111/polp.70063" target="_blank" rel="noopener">Naeronambul: The Progressive Paradox in Educational Inequality</a><div class="meta">Seungwoo Han<span>　·　</span><i>Politics &amp; Policy</i></div></div><a class="doi" href="https://doi.org/10.1111/polp.70063" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="3"><div><a class="title" href="https://doi.org/10.1177/20578911251369983" target="_blank" rel="noopener">Martial law, democratic erosion, and democratic resilience in South Korea</a><div class="meta">Seungwoo Han<span>　·　</span><i>Asian Journal of Comparative Politics</i></div></div><a class="doi" href="https://doi.org/10.1177/20578911251369983" target="_blank" rel="noopener">DOI</a></div></div>
+<div class="yearblock" id="y2024"><div class="yr"><h2>2024</h2><span></span></div><div class="row" data-fields="13"><div><a class="title" href="https://doi.org/10.1177/00323217231176677" target="_blank" rel="noopener">Home Ownership, House Prices, and Belief in Meritocracy: Evidence from South Korea and 34 Countries</a><div class="meta"><strong>Seungwoo Han</strong>, Hyeok Yong Kwon<span>　·　</span><i>Political Studies</i></div></div><a class="doi" href="https://doi.org/10.1177/00323217231176677" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="135"><div><a class="title" href="https://doi.org/10.1016/j.heliyon.2024.e25696" target="_blank" rel="noopener">Media framing in the digital age: Interplay of real estate and welfare narratives in South Korean news articles</a><div class="meta">Seungwoo Han<span>　·　</span><i>Heliyon</i></div></div><a class="doi" href="https://doi.org/10.1016/j.heliyon.2024.e25696" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="145"><div><a class="title" href="https://doi.org/10.1038/s42949-024-00158-9" target="_blank" rel="noopener">Exploring urban housing disadvantages and economic struggles in Seoul, South Korea</a><div class="meta">Yookyung Lee, <strong>Seungwoo Han</strong><span>　·　</span><i>npj Urban Sustainability</i></div></div><a class="doi" href="https://doi.org/10.1038/s42949-024-00158-9" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="15"><div><a class="title" href="https://doi.org/10.1038/s41598-024-76555-y" target="_blank" rel="noopener">Perceptions of inequality and loneliness as drivers of social unraveling: Evidence from South Korea</a><div class="meta"><strong>Seungwoo Han</strong>, Yookyung Lee<span>　·　</span><i>Scientific Reports</i></div></div><a class="doi" href="https://doi.org/10.1038/s41598-024-76555-y" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="13"><div><a class="title" href="https://doi.org/10.3390/socsci13110607" target="_blank" rel="noopener">Elite politics, mass discontent and political inequality in South Korea: who represents me?</a><div class="meta">Seungwoo Han<span>　·　</span><i>Social Sciences</i></div></div><a class="doi" href="https://doi.org/10.3390/socsci13110607" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="4"><div><a class="title" href="https://doi.org/10.1016/j.ugj.2024.11.001" target="_blank" rel="noopener">Reimagining urban spaces: The role of makerspaces in regenerating ‘Maker City Sewoon’</a><div class="meta">Yookyung Lee, Inhee Yu, <strong>Seungwoo Han</strong><span>　·　</span><i>Urban Governance</i></div></div><a class="doi" href="https://doi.org/10.1016/j.ugj.2024.11.001" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="15"><div><a class="title" href="https://doi.org/10.1057/s41599-024-03858-w" target="_blank" rel="noopener">Trust and needles: how perceptions of inequality shape vaccination in South Korea</a><div class="meta">Seungwoo Han<span>　·　</span><i>Humanities and Social Sciences Communications</i></div></div><a class="doi" href="https://doi.org/10.1057/s41599-024-03858-w" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="3"><div><a class="title" href="https://doi.org/10.1057/s41599-024-03228-6" target="_blank" rel="noopener">Analyzing “Jayu” in South Korean presidential rhetoric: a comprehensive study from 1948–2023 with a focus on the Yoon Suk Yeol administration</a><div class="meta">Seungwoo Han<span>　·　</span><i>Humanities and Social Sciences Communications</i></div></div><a class="doi" href="https://doi.org/10.1057/s41599-024-03228-6" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="134"><div><a class="title" href="https://doi.org/10.1017/S146810992400001X" target="_blank" rel="noopener">Housing wealth and political outcomes: a multi-dimensional analysis at the local level in South Korea</a><div class="meta">Seungwoo Han<span>　·　</span><i>Japanese Journal of Political Science</i></div></div><a class="doi" href="https://doi.org/10.1017/S146810992400001X" target="_blank" rel="noopener">DOI</a></div></div>
+<div class="yearblock" id="y2023"><div class="yr"><h2>2023</h2><span></span></div><div class="row" data-fields="5"><div><a class="title" href="https://doi.org/10.1057/s41599-023-02337-y" target="_blank" rel="noopener">Welfare regimes in Asia: convergent or divergent?</a><div class="meta">Seungwoo Han<span>　·　</span><i>Humanities and Social Sciences Communications</i></div></div><a class="doi" href="https://doi.org/10.1057/s41599-023-02337-y" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="13"><div><a class="title" href="https://doi.org/10.1093/ijpor/edad018" target="_blank" rel="noopener">Inequality, social context, and income bias in voting: Evidence from South Korea</a><div class="meta"><strong>Seungwoo Han</strong>, Hyeok Yong Kwon<span>　·　</span><i>International Journal of Public Opinion Research</i></div></div><a class="doi" href="https://doi.org/10.1093/ijpor/edad018" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="12"><div><a class="title" href="https://doi.org/10.3389/fpsyg.2023.1202550" target="_blank" rel="noopener">When I Feel That I am Better off, Science Seems to Make the World Better Off Too: Inequality, Perceived Standard of Living and Perceptions toward Science</a><div class="meta"><strong>Seungwoo Han</strong>, Yookyung Lee<span>　·　</span><i>Frontiers in Psychology</i></div></div><a class="doi" href="https://doi.org/10.3389/fpsyg.2023.1202550" target="_blank" rel="noopener">DOI</a></div></div>
+<div class="yearblock" id="y2022"><div class="yr"><h2>2022</h2><span></span></div><div class="row" data-fields="14"><div><a class="title" href="https://doi.org/10.1057/s41599-022-01035-5" target="_blank" rel="noopener">Spatial stratification and socio-spatial inequalities: the case of Seoul and Busan in South Korea</a><div class="meta">Seungwoo Han<span>　·　</span><i>Humanities and Social Sciences Communications</i></div></div><a class="doi" href="https://doi.org/10.1057/s41599-022-01035-5" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="1"><div><a class="title" href="https://doi.org/10.1057/s41599-021-01026-y" target="_blank" rel="noopener">Identifying the roots of inequality of opportunity in South Korea by application of algorithmic approaches</a><div class="meta">Seungwoo Han<span>　·　</span><i>Humanities and Social Sciences Communications</i></div></div><a class="doi" href="https://doi.org/10.1057/s41599-021-01026-y" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="15"><div><a class="title" href="https://doi.org/10.1080/02185377.2022.2063147" target="_blank" rel="noopener">Inequality, public choice, and the welfare state</a><div class="meta">Seungwoo Han<span>　·　</span><i>Asian Journal of Political Science</i></div></div><a class="doi" href="https://doi.org/10.1080/02185377.2022.2063147" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="3"><div><a class="title" href="https://doi.org/10.1017/jea.2021.36" target="_blank" rel="noopener">Elite Polarization in South Korea: Evidence from a Natural Language Processing Model</a><div class="meta">Seungwoo Han<span>　·　</span><i>Journal of East Asian Studies</i></div></div><a class="doi" href="https://doi.org/10.1017/jea.2021.36" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="1"><div><a class="title" href="https://doi.org/10.1016/j.heliyon.2022.e10998" target="_blank" rel="noopener">Analysis of the impacts of social class and lifestyle on consumption of organic foods in South Korea</a><div class="meta"><strong>Seungwoo Han</strong>, Yookyung Lee<span>　·　</span><i>Heliyon</i></div></div><a class="doi" href="https://doi.org/10.1016/j.heliyon.2022.e10998" target="_blank" rel="noopener">DOI</a></div>
+<div class="row" data-fields="3"><div><a class="title" href="https://doi.org/10.1016/j.heliyon.2022.e10087" target="_blank" rel="noopener">An Analysis of Koreans’ Attitudes towards Migrants by Application of Algorithmic Approaches</a><div class="meta">Seungwoo Han<span>　·　</span><i>Heliyon</i></div></div><a class="doi" href="https://doi.org/10.1016/j.heliyon.2022.e10087" target="_blank" rel="noopener">DOI</a></div></div>
+<div id="empty" role="status" hidden="">No results</div>
+</div></div></main>
+<footer>Seungwoo Han　·　Kyonggi University<a href="#home">Back to top ↑</a></footer>
+</article>
+
+
+</body></html>
