@@ -32,3 +32,4 @@ nav{position:relative}
 }
 #title-block-header{display:none}
 .links a::after{content:"";display:inline-block;width:.74em;height:.74em;margin-left:.32em;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 11L11 1M2 1H11V10' fill='none' stroke='%23202322' stroke-width='1.45'/%3E%3C/svg%3E")}
+/* Website release v1.0 */ 
